@@ -1,0 +1,14 @@
+[manifest]
+dump_lua = true
+priority = 0
+version = "1.0.0"
+
+# Undo History ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''if self.goToBeatDialogue then'''
+payload = '''if mods.undo.config.undoHistory and utilitools.files.undo.undoHistory then utilitools.files.undo.undoHistory(window_flag, inputFlag) end'''
+position = "before"
+target = "states/Editor.lua"
+times = 1

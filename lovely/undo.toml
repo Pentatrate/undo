@@ -1,0 +1,44 @@
+[manifest]
+dump_lua = true
+priority = 0
+version = "1.0.0"
+
+# Undo Copy ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''copies = copies or {}'''
+payload = '''if getmetatable(orig) and getmetatable(orig).undoInjected then orig = getmetatable(orig).hidden end'''
+position = "after"
+target = "lib/helpers.lua"
+times = 1
+
+# Undo save all ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''if love.timer.getTime() - self.lastSaved > 300 then'''
+payload = '''
+	if #utilitools.files.undo.undo.changes == utilitools.files.undo.undo.index then utilitools.files.undo.undo.fullSave() end'''
+position = "after"
+target = "states/Editor.lua"
+times = 1
+
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''--trigger auto-backup every five minutes'''
+payload = '''utilitools.files.undo.undo.update()'''
+position = "before"
+target = "states/Editor.lua"
+times = 1
+
+# Undo true or nil ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
+# [[patches]]
+# [patches.pattern]
+# match_indent = true
+# pattern = '''local enabled = true'''
+# payload = '''utilitools.files.undo.undo.undoing = true'''
+# position = "after"
+# target = "obj/Event.lua"
+# times = 1

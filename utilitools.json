@@ -1,0 +1,33 @@
+{
+	"files": {
+		"config": {
+			"extension": "lua",
+			"load": true
+		},
+		"configOptions": {
+			"extension": "lua",
+			"load": true,
+			"call": true
+		},
+		"undo": {
+			"extension": "lua",
+			"load": true,
+			"call": true
+		},
+		"undoHistory": {
+			"extension": "lua",
+			"load": true,
+			"call": true
+		},
+		"editorKeys": {
+			"extension": "lua",
+			"load": true,
+			"call": true
+		}
+	},
+	"config": true,
+	"cullConfig": true,
+	"undo": {
+		"undo": true
+	}
+}

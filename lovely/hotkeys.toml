@@ -1,0 +1,21 @@
+[manifest]
+dump_lua = true
+priority = 0
+version = "1.0.0"
+
+# Hotkeys ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''function st:checkKeybinds()'''
+payload = '''
+	if utilitools.keybinds then
+		utilitools.keybinds.mod.checkBindsStart()
+		utilitools.keybinds.mod.checkBinds(mods.undo, utilitools.files.undo.editorKeys)
+		utilitools.keybinds.mod.checkBindsEnd()
+		if utilitools.keybinds.mod.lastPressed then return end
+		if utilitools.keybinds.listening and utilitools.keybinds.listening.listening then return end
+	end'''
+position = "after"
+target = "states/Editor.lua"
+times = 1
