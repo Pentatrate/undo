@@ -1,9 +1,9 @@
 {
 	"id": "undo",
 	"name": "Undo",
-	"version": "2.0.0",
+	"version": "2.0.1",
 	"author": "Pentatrate",
-	"description": "Undo and redo changes. Used as an API for other mods",
+	"description": "Undo and redo changes. Used as an API for other mods.",
 	"config": {},
 	"depends": {
 		"utilitools": ">=1.3.28"
