@@ -311,7 +311,7 @@ function undo.change(t, k, v, hidden)
 	if undo.undoing then hidden[k] = v return end
 	if not undo.keyTracked(k) then hidden[k] = v return end
 	local curr = hidden[k]
-	if curr == v or (type(v) == "table" and undo.areSimilar(curr, v, true)) then return end
+	if curr == v or (type(curr) == "table" and type(v) == "table" and undo.areSimilar(curr, v, true)) then return end
 
 	if not undo.indexOf[t] then modwarn(mod, "INDEX IS NIL!!!\nINDEX IS NIL!!!\nINDEX IS NIL!!!\nINDEX IS NIL!!!", t, k, v, hidden) undo.fullIndex() end
 	if undo.doCheckEvent(t, nil, k, curr, v) then modlog(mod, "change refused " .. k .. " from " .. tostring(curr) .. " to " .. tostring(v)) return end
