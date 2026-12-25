@@ -15,7 +15,7 @@ return {
 		type = "bool",
 		name = "Undo History",
 		tooltips = { short = "Shows all changes with the ability to jump between them" },
-		default = true,
+		default = false,
 		off = false
 	},
 	groupTimeDifference = {
@@ -29,28 +29,28 @@ return {
 		type = "key",
 		name = "Undo Hotkey",
 		tooltips = { long = "Hotkey to undo (default: ctrl + z)", short = "Undo multiple changes" },
-		default = { { { ["bind:ctrl"] = true }, "key:z" } },
+		default = {},
 		off = {}
 	},
 	redoMultiple = {
 		type = "key",
 		name = "Redo Hotkey",
 		tooltips = { long = "Hotkey to redo (default: ctrl + shift + z)", short = "Redo multiple changes" },
-		default = { { { ["bind:ctrl"] = true, ["bind:shift"] = true }, "key:z" } },
+		default = {},
 		off = {}
 	},
 	undoSingle = {
 		type = "key",
 		name = "Undo Single Hotkey",
 		tooltips = { long = "Hotkey to undo a single change (default: z)", short = "Undo single change" },
-		default = { { {}, "key:z" } },
+		default = {},
 		off = {}
 	},
 	redoSingle = {
 		type = "key",
 		name = "Redo Single Hotkey",
 		tooltips = { long = "Hotkey to redo a single change (default: shift + z)", short = "Redo single change" },
-		default = { { { ["bind:shift"] = true }, "key:z" } },
+		default = {},
 		off = {}
 	},
 
